@@ -57,8 +57,14 @@ The HEP Collector handles udp/tcp packets from HEP Agents
 HEP Protocols are indexed using the following logic:
 
 `hep_proto` + `_` + `protocol_id` + `_` + `transaction_type`
+
+##### Query Example
+```
+psql -d "homer_data" -c "SELECT * from hep_proto_1_default WHERE data_header->>'callid' like 'khywhp@127.0.0.1' limit 1;"
+```
 #### Stats
 HEP Stats are are indexed as timeseries in InfluxDB
+##### Query Example
 ```
 SELECT mean("INVITE") AS "mean_INVITE", mean("INVITE:200") AS "mean_INVITE:200", mean("BYE") AS "mean_BYE", mean("BYE:200") AS "mean_BYE:200" FROM "hep"."autogen"."method" WHERE time > :dashboardTime: GROUP BY :interval: FILL(null)
 ```
@@ -100,7 +106,8 @@ The RTC Collector handles events from Janus and Mediasoup
 }
 ```
 #### Events
-RTC Protocols are indexed as type 1000 and can be JSON searched:
+RTC Protocols are indexed as type 1000 and can be JSON searched
+##### Query Example
 ```
 SELECT * from hep_proto_1000_default WHERE data_header->>'handle' like '8796940787397620' limit 1;
 ```
@@ -114,6 +121,7 @@ id | gid |        create_date         |                   protocol_header       
 ```
 #### Stats
 RTC Protocol media statistics are indexed as timeseries in InfluxDB
+##### Query Example
 ```
 SELECT mean("nacks-sent") AS "mean_nacks-sent", mean("nacks-received") AS "mean_nacks-received" FROM "hep"."autogen"."janus" WHERE time > :dashboardTime: GROUP BY :interval: FILL(null)
 ```
