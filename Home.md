@@ -1,4 +1,6 @@
-Welcome to the HEPop wiki!
+# DEV NOTES
+The following notes are only intended for developers and testers!
+
 
 ## HEP
 #### Protocols
