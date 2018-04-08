@@ -1,8 +1,53 @@
 # DEV NOTES
 The following notes are only intended for developers and testers!
 
+## Setup
+```
+npm install -g hepop
+```
+### Usage
+```
+hepop -c /path/to/config.json
+```
 
-## HEP
+-------------
+
+## HEP Collector
+The HEP Collector handles udp/tcp packets from HEP Agents
+#### Config
+```
+{
+  "id" : "HEPop101",
+  "socket": "udp", 
+  "port": 9066,
+  "address": "127.0.0.1",
+  "queue": {
+    "timeout": 2000, 
+    "maxSize": 1000, 
+    "useInterval": true 
+  },
+  "dbName": "homer",
+  "tableName": "hep",
+  "db": {
+        "debug": true,
+  	"pgsql":{
+  	  "host": "127.0.0.1", 
+  	  "port": 5432, 
+  	  "user": "homer",
+  	  "password": "garbage",
+	  "database": "homer_data"
+  	}
+  },
+  "metrics": {
+	"influx":{
+		"period": 30000,
+		"dbName": "hep",
+		"hostname": "localhost:8086"
+	}
+  },
+  "debug": true
+}
+```
 #### Protocols
 HEP Protocols are indexed using the following logic:
 
@@ -13,7 +58,42 @@ HEP Stats are are indexed as timeseries in InfluxDB
 SELECT mean("INVITE") AS "mean_INVITE", mean("INVITE:200") AS "mean_INVITE:200", mean("BYE") AS "mean_BYE", mean("BYE:200") AS "mean_BYE:200" FROM "hep"."autogen"."method" WHERE time > :dashboardTime: GROUP BY :interval: FILL(null)
 ```
 
-## Janus
+## RTC Collector
+The RTC Collector handles events from Janus and Mediasoup
+#### Config
+```
+{
+  "id" : "HEPop102",
+  "socket": "http", 
+  "port": 8888,
+  "address": "127.0.0.1",
+  "queue": {
+    "timeout": 2000, 
+    "maxSize": 1000, 
+    "useInterval": true 
+  },
+  "dbName": "homer",
+  "tableName": "hep",
+  "db": {
+        "debug": true,
+  	"pgsql":{
+  	  "host": "127.0.0.1", 
+  	  "port": 5432, 
+  	  "user": "homer_user",
+  	  "password": "homer_password",
+	  "database": "homer_data"
+  	}
+  },
+  "metrics": {
+	"influx":{
+		"period": 30000,
+		"dbName": "hep",
+		"hostname": "localhost:8086"
+	}
+  },
+  "debug": true
+}
+```
 #### Events
 RTC Protocols are indexed as type 1000 and can be JSON searched:
 ```
