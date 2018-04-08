@@ -1,6 +1,7 @@
 # DEV NOTES
 The following notes are only intended for developers and testers!
 
+
 ## Setup
 ```
 npm install -g hepop
@@ -9,6 +10,10 @@ npm install -g hepop
 ```
 hepop -c /path/to/config.json
 ```
+
+## Requires
+* PostgreSQL
+* InfluxDB
 
 -------------
 
@@ -33,8 +38,8 @@ The HEP Collector handles udp/tcp packets from HEP Agents
   	"pgsql":{
   	  "host": "127.0.0.1", 
   	  "port": 5432, 
-  	  "user": "homer",
-  	  "password": "garbage",
+  	  "user": "homer_user",
+  	  "password": "homer_password",
 	  "database": "homer_data"
   	}
   },
